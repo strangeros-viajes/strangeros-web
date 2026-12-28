@@ -1,0 +1,23 @@
+name: Publicar v5
+on:
+  push:
+    paths: ['.github/workflows/publicar-v5.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  v5:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed -i 's/#dest{position:relative;padding:0;/#dest,#fi{clip-path:inset(0)}&/; s/\.ot span{left:12px;right:6px}/.ot span{left:10px;right:4px;font-size:12.5px;letter-spacing:-.01em}.ot strong{font-size:15px}.fip .dat{text-shadow:0 1px 10px #071310}/' index.html
+          echo "b6da4634012de2123a2d0b68e90f3306fda3b328b02533e4a90ab919f810f75e  index.html" | sha256sum -c
+          git config user.name strangeros
+          git config user.email hola@strangeros.com
+          git add index.html
+          git commit -m "Arregla la version movil"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
