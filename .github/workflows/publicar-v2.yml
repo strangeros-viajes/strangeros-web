@@ -1,0 +1,25 @@
+name: Publicar version 2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publicar-v2.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sSL -o /tmp/w.zip "https://drive.usercontent.google.com/download?id=1_xkeyBRqlbSp8F-hHJqZvXiLbW6ebXAP&export=download"
+          echo "797517af0129f0e2ec66ac91cb07248dc4f70ed4919be6cd3a05270403cfa819  /tmp/w.zip" | sha256sum -c
+          unzip -o /tmp/w.zip -d .
+          git config user.name "strangeros-viajes"
+          git config user.email "hola@strangeros.com"
+          git add -A
+          git commit -m "Cebra, lema y responsable"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
