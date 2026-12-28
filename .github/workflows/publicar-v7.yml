@@ -1,0 +1,24 @@
+name: Publicar v7
+on:
+  push:
+    paths: ['.github/workflows/publicar-v7.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  v7:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL -o /tmp/w.zip "https://drive.usercontent.google.com/download?id=1L7h1nxf4-Uiur72KEnjQUQU_2Cp2BUsK&export=download"
+          echo "0aed57de1f92971ae47f11c44b4066e51b5ee3d28b18692c2c99728d4d72781e  /tmp/w.zip" | sha256sum -c
+          unzip -o /tmp/w.zip
+          git config user.name strangeros
+          git config user.email hola@strangeros.com
+          git add index.html legal.html
+          git commit -m "Version movil mas corta"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
