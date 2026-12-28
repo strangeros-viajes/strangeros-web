@@ -1,0 +1,25 @@
+name: Publicar version 3
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publicar-v3.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sSL -o /tmp/w.zip "https://drive.usercontent.google.com/download?id=1yeA1mam0qmaZC-uTCUX3YjeqXHX5kVxL&export=download"
+          echo "43bf57e1f078b52bbafc1539f6f62321e7cfd8dffa1ab5f13a6dd25d3d3fe02f  /tmp/w.zip" | sha256sum -c
+          unzip -o /tmp/w.zip -d .
+          git config user.name "strangeros-viajes"
+          git config user.email "hola@strangeros.com"
+          git add -A
+          git commit -m "Aviso legal y privacidad"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
