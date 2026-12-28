@@ -1,0 +1,25 @@
+name: Publicar version 4
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publicar-v4.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sSL -o /tmp/w.zip "https://drive.usercontent.google.com/download?id=1VVjZIC7FSCfJu4vpFol5f89Qtzz07KVn&export=download"
+          echo "d9206ff8890ca3eb38ff48af23bbfec209023ae0dca7215b86a23b1ba13bd47b  /tmp/w.zip" | sha256sum -c
+          unzip -o /tmp/w.zip -d .
+          git config user.name "strangeros-viajes"
+          git config user.email "hola@strangeros.com"
+          git add -A
+          git commit -m "Vietnam primero"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
