@@ -1,0 +1,22 @@
+name: Subir la web
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/subir-web.yml']
+permissions:
+  contents: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSL -o /tmp/w.zip "https://drive.usercontent.google.com/download?id=14UHTNTUjROHpOuCNdTQuNbJsVXhBC_Po&export=download"
+          echo "cd21e88ec4b1b04852fe3b1186d042a25e15504461663e246a0874b9fb601654  /tmp/w.zip" | sha256sum -c
+          unzip -o /tmp/w.zip -d .
+          git config user.name "strangeros-viajes"
+          git config user.email "hola@strangeros.com"
+          git add -A
+          git commit -m "Web de Strangeros" || true
+          git push
