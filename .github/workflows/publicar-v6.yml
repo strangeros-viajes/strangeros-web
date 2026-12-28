@@ -1,0 +1,24 @@
+name: Publicar v6
+on:
+  push:
+    paths: ['.github/workflows/publicar-v6.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  v6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL -o /tmp/w.zip "https://drive.usercontent.google.com/download?id=16lGFfU4x-zy_4RD-o9IbCGPkeZkDr_pE&export=download"
+          echo "57cd343607dd469e8257a87c230ddf4169ab25301a8a34939f7d9e35056f9c07  /tmp/w.zip" | sha256sum -c
+          unzip -o /tmp/w.zip
+          git config user.name strangeros
+          git config user.email hola@strangeros.com
+          git add index.html legal.html
+          git commit -m "Boton de WhatsApp"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
