@@ -1,0 +1,24 @@
+name: Publicar v8
+on:
+  push:
+    paths: ['.github/workflows/publicar-v8.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  v8:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL -o /tmp/w.zip "https://drive.usercontent.google.com/download?id=1CrPAkicHHC-he5nBrhc51hIcKsxK41r5&export=download"
+          echo "4d15f0f114802ed17d73734450330e146140518be5ab3ecf71ba2b0f437339a8  /tmp/w.zip" | sha256sum -c
+          unzip -o /tmp/w.zip
+          git config user.name strangeros
+          git config user.email hola@strangeros.com
+          git add index.html legal.html
+          git commit -m "Portada con mas color"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
