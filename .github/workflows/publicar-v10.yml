@@ -1,0 +1,24 @@
+name: Publicar v10
+on:
+  push:
+    paths: [".github/workflows/publicar-v10.yml"]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL "https://drive.usercontent.google.com/download?id=1GE5Cy7qXTRFdiarlr1e_k3EvuGIG4bLA&export=download" -o /tmp/w.zip
+          echo "83b09b2be73cc4b7182222cc251c854d48af8239986907065efba52b5bc4c740  /tmp/w.zip" | sha256sum -c
+          unzip -o /tmp/w.zip -d .
+          git config user.name strangeros
+          git config user.email hola@strangeros.com
+          git add index.html legal.html
+          git commit -m "Web v10"
+          git push
+      - run: gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
+        env:
+          GH_TOKEN: ${{ github.token }}
